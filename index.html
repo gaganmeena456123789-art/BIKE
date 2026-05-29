@@ -1,0 +1,401 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Indian Bike Explorer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2070&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+header h1{
+    font-size:4rem;
+    color:#00e5ff;
+    text-shadow:0 0 20px #00e5ff;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.2rem;
+    color:#f1f1f1;
+}
+
+.category-bar{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    padding:20px;
+}
+
+.category-bar button{
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff0066,#ffcc00);
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:bold;
+}
+
+.category-bar button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #ffcc00;
+}
+
+#bike-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+    gap:30px;
+    padding:40px;
+}
+
+.bike-card{
+    display:flex;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.bike-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px #00e5ff;
+}
+
+.bike-card img{
+    width:45%;
+    object-fit:cover;
+}
+
+.bike-details{
+    padding:20px;
+    width:55%;
+}
+
+.bike-details h2{
+    color:#00e5ff;
+    margin-bottom:15px;
+    font-size:1.5rem;
+}
+
+.bike-details p{
+    margin:10px 0;
+    font-size:0.95rem;
+}
+
+.price{
+    color:#00ff95;
+    font-weight:bold;
+}
+
+.cc{
+    color:#ffcc00;
+}
+
+.mileage{
+    color:#ff6699;
+}
+
+.speed{
+    color:#66ffcc;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    font-size:1rem;
+    color:#ccc;
+}
+
+@media(max-width:768px){
+
+    .bike-card{
+        flex-direction:column;
+    }
+
+    .bike-card img{
+        width:100%;
+        height:250px;
+    }
+
+    .bike-details{
+        width:100%;
+    }
+
+    header h1{
+        font-size:2.5rem;
+    }
+
+    #bike-container{
+        grid-template-columns:1fr;
+        padding:20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏍 Indian Bike Explorer</h1>
+    <p>Explore Top Adventure, Sports, Cruiser & Mileage Bikes In India</p>
+</header>
+
+<div class="category-bar">
+    <button onclick="filterBikes('all')">All Bikes</button>
+    <button onclick="filterBikes('Adventure')">Adventure</button>
+    <button onclick="filterBikes('Sports')">Sports</button>
+    <button onclick="filterBikes('Cruiser')">Cruiser</button>
+    <button onclick="filterBikes('Mileage')">Mileage</button>
+</div>
+
+<section id="bike-container"></section>
+
+<footer>
+    🚀 Designed For Bike Lovers Of India
+</footer>
+
+<script>
+
+const bikes = [
+
+{
+    name:"Royal Enfield Himalayan 450",
+    category:"Adventure",
+    image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1200&auto=format&fit=crop",
+    price:"₹2.85 Lakh",
+    mileage:"32 kmpl",
+    cc:"452cc",
+    speed:"140 km/h"
+},
+
+{
+    name:"Kawasaki Ninja ZX-10R",
+    category:"Sports",
+    image:"https://images.unsplash.com/photo-1558981359-219d6364c9c8?q=80&w=1200&auto=format&fit=crop",
+    price:"₹18 Lakh",
+    mileage:"15 kmpl",
+    cc:"998cc",
+    speed:"299 km/h"
+},
+
+{
+    name:"KTM Duke 390",
+    category:"Sports",
+    image:"https://images.unsplash.com/photo-1609630875171-b1321377ee65?q=80&w=1200&auto=format&fit=crop",
+    price:"₹3.60 Lakh",
+    mileage:"28 kmpl",
+    cc:"399cc",
+    speed:"170 km/h"
+},
+
+{
+    name:"TVS Raider 125",
+    category:"Mileage",
+    image:"https://images.unsplash.com/photo-1622185135505-2d7950039943?q=80&w=1200&auto=format&fit=crop",
+    price:"₹1.10 Lakh",
+    mileage:"67 kmpl",
+    cc:"125cc",
+    speed:"100 km/h"
+},
+
+{
+    name:"Royal Enfield Classic 350",
+    category:"Cruiser",
+    image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop",
+    price:"₹2.30 Lakh",
+    mileage:"35 kmpl",
+    cc:"349cc",
+    speed:"120 km/h"
+},
+
+{
+    name:"Yamaha R15 V4",
+    category:"Sports",
+    image:"https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=1200&auto=format&fit=crop",
+    price:"₹2.10 Lakh",
+    mileage:"45 kmpl",
+    cc:"155cc",
+    speed:"140 km/h"
+},
+
+{
+    name:"BMW G310 GS",
+    category:"Adventure",
+    image:"https://images.unsplash.com/photo-1515777315835-281b94c9589f?q=80&w=1200&auto=format&fit=crop",
+    price:"₹3.80 Lakh",
+    mileage:"30 kmpl",
+    cc:"313cc",
+    speed:"145 km/h"
+},
+
+{
+    name:"Bajaj Pulsar NS200",
+    category:"Sports",
+    image:"https://images.unsplash.com/photo-1619771914272-ecb3f8d3b3df?q=80&w=1200&auto=format&fit=crop",
+    price:"₹1.75 Lakh",
+    mileage:"40 kmpl",
+    cc:"199cc",
+    speed:"136 km/h"
+},
+
+{
+    name:"Hero Splendor Plus",
+    category:"Mileage",
+    image:"https://images.unsplash.com/photo-1558980394-0c7187d1d1df?q=80&w=1200&auto=format&fit=crop",
+    price:"₹90,000",
+    mileage:"80 kmpl",
+    cc:"97cc",
+    speed:"87 km/h"
+},
+
+{
+    name:"Suzuki Hayabusa",
+    category:"Sports",
+    image:"https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=1200&auto=format&fit=crop",
+    price:"₹19 Lakh",
+    mileage:"18 kmpl",
+    cc:"1340cc",
+    speed:"312 km/h"
+},
+
+{
+    name:"Honda Hness CB350",
+    category:"Cruiser",
+    image:"https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1200&auto=format&fit=crop",
+    price:"₹2.20 Lakh",
+    mileage:"40 kmpl",
+    cc:"348cc",
+    speed:"125 km/h"
+},
+
+{
+    name:"Triumph Scrambler 400X",
+    category:"Adventure",
+    image:"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?q=80&w=1200&auto=format&fit=crop",
+    price:"₹2.90 Lakh",
+    mileage:"28 kmpl",
+    cc:"398cc",
+    speed:"160 km/h"
+},
+
+{
+    name:"Apache RTR 310",
+    category:"Sports",
+    image:"https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?q=80&w=1200&auto=format&fit=crop",
+    price:"₹2.70 Lakh",
+    mileage:"35 kmpl",
+    cc:"312cc",
+    speed:"150 km/h"
+},
+
+{
+    name:"Hero Xpulse 200",
+    category:"Adventure",
+    image:"https://images.unsplash.com/photo-1485965120184-e220f721d03e?q=80&w=1200&auto=format&fit=crop",
+    price:"₹1.80 Lakh",
+    mileage:"40 kmpl",
+    cc:"200cc",
+    speed:"120 km/h"
+},
+
+{
+    name:"Bajaj Platina 110",
+    category:"Mileage",
+    image:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1200&auto=format&fit=crop",
+    price:"₹85,000",
+    mileage:"75 kmpl",
+    cc:"115cc",
+    speed:"90 km/h"
+}
+
+];
+
+const container = document.getElementById('bike-container');
+
+function displayBikes(bikesToShow){
+
+    container.innerHTML = "";
+
+    bikesToShow.forEach(bike => {
+
+        container.innerHTML += `
+        
+        <div class="bike-card">
+
+            <img src="${bike.image}" alt="${bike.name}">
+
+            <div class="bike-details">
+
+                <h2>${bike.name}</h2>
+
+                <p class="price">💰 On Road Price: ${bike.price}</p>
+
+                <p class="mileage">⛽ Mileage: ${bike.mileage}</p>
+
+                <p class="cc">🏍 Engine: ${bike.cc}</p>
+
+                <p class="speed">⚡ Top Speed: ${bike.speed}</p>
+
+                <p>📂 Category: ${bike.category}</p>
+
+            </div>
+
+        </div>
+        `;
+    });
+}
+
+function filterBikes(category){
+
+    if(category === 'all'){
+        displayBikes(bikes);
+    }
+    else{
+        const filtered = bikes.filter(
+            bike => bike.category === category
+        );
+
+        displayBikes(filtered);
+    }
+}
+
+displayBikes(bikes);
+
+</script>
+
+</body>
+</html>
+```
